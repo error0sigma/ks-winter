@@ -1,0 +1,11 @@
+.git/
+.gitignore
+.aistudio/
+.wrangler/
+.tanstack/
+.nitro/
+.vinxi/
+node_modules/
+*.log
+*.tar.gz
+*.zip

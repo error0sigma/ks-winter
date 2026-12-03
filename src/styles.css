@@ -1,0 +1,141 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./winter.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-garnet: var(--garnet);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-brass: var(--brass);
+  --color-porcelain: var(--porcelain);
+  --color-ink: var(--ink);
+  --color-stone-gray: var(--stone-gray);
+
+  /* Winter Edition palette */
+  --color-night-950: #050a14;
+  --color-night-900: #0a1223;
+  --color-night-800: #101b33;
+  --color-night-700: #172745;
+  --color-graphite: #12161f;
+  --color-snow: #f3f7fd;
+  --color-frost-100: #dce7f7;
+  --color-frost-300: #a9c8ee;
+  --color-frost-400: #7faee6;
+  --color-silver: #b9c5d8;
+  --color-mist: #8d9bb5;
+  --color-lantern-100: #fff0d2;
+  --color-lantern-200: #fae0ae;
+  --color-lantern-300: #f5c777;
+  --color-lantern-400: #edae4f;
+  --color-lantern-500: #d98e2c;
+  --color-line: rgb(168 196 238 / 0.18);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --porcelain: #0a1223;
+  --emerald-deep: #050a14;
+  --ink: #f3f7fd;
+  --garnet: #f5c777;
+  --brass: #f5c777;
+  --stone-gray: #8d9bb5;
+
+  --background: #0a1223;
+  --foreground: #f3f7fd;
+  --card: #101b33;
+  --card-foreground: #f3f7fd;
+  --popover: #101b33;
+  --popover-foreground: #f3f7fd;
+  --primary: #f5c777;
+  --primary-foreground: #1a1204;
+  --secondary: #172745;
+  --secondary-foreground: #f3f7fd;
+  --muted: #172745;
+  --muted-foreground: #b9c5d8;
+  --accent: #f5c777;
+  --accent-foreground: #1a1204;
+  --destructive: #e5707c;
+  --destructive-foreground: #f3f7fd;
+  --border: rgb(168 196 238 / 0.18);
+  --input: rgb(168 196 238 / 0.3);
+  --ring: #f5c777;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a1223;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #edae4f;
+    color: #0a1223;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
